@@ -78,17 +78,22 @@ export function Nav() {
           >
             Let's Connect
           </a>
+          {ThemeToggle}
         </div>
 
-        <button
-          aria-label="Toggle menu"
-          onClick={() => setOpen((v) => !v)}
-          className="flex h-9 w-9 flex-col items-center justify-center gap-1.5 md:hidden"
-        >
-          <span className="h-px w-5 bg-foreground" />
-          <span className="h-px w-5 bg-foreground" />
-        </button>
+        <div className="flex items-center gap-2 md:hidden">
+          {ThemeToggle}
+          <button
+            aria-label="Toggle menu"
+            onClick={() => setOpen((v) => !v)}
+            className="flex h-9 w-9 flex-col items-center justify-center gap-1.5"
+          >
+            <span className="h-px w-5 bg-foreground" />
+            <span className="h-px w-5 bg-foreground" />
+          </button>
+        </div>
       </nav>
+
 
       {open && (
         <div className="border-t border-border bg-background/95 px-6 py-4 backdrop-blur-md md:hidden">
