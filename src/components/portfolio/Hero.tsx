@@ -26,8 +26,9 @@ export function Hero() {
             <span className="absolute h-2 w-2 rounded-full bg-foreground" />
           </span>
           <span className="font-mono text-xs uppercase tracking-[0.25em] text-muted-foreground">
-            {profile.title} — Available for Select Work
+            {profile.name} — {profile.title}
           </span>
+
         </motion.div>
 
         <motion.h1
