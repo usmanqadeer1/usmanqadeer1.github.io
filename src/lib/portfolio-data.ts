@@ -1,4 +1,4 @@
-import meAsset from "@/assets/me.png.asset.json";
+import meAsset from "@/assets/me-bw.jpg.asset.json";
 import resumeAsset from "@/assets/resume.pdf.asset.json";
 
 export const profile = {
