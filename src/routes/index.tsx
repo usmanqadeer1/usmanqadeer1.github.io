@@ -8,7 +8,7 @@ import { TechStack } from "@/components/portfolio/TechStack";
 import { Approach } from "@/components/portfolio/Approach";
 import { Stats } from "@/components/portfolio/Stats";
 import { Research } from "@/components/portfolio/Research";
-import { Testimonials } from "@/components/portfolio/Testimonials";
+
 import { Blog } from "@/components/portfolio/Blog";
 import { Contact } from "@/components/portfolio/Contact";
 import { Footer } from "@/components/portfolio/Footer";
