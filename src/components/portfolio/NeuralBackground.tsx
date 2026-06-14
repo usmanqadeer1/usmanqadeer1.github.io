@@ -39,6 +39,8 @@ export function NeuralBackground() {
     const render = () => {
       ctx.clearRect(0, 0, width, height);
       const maxDist = 140;
+      const isDark = document.documentElement.classList.contains("dark");
+      const rgb = isDark ? "255,255,255" : "0,0,0";
 
       for (const n of nodes) {
         n.x += n.vx;
@@ -56,7 +58,7 @@ export function NeuralBackground() {
           const dist = Math.hypot(dx, dy);
           if (dist < maxDist) {
             const alpha = (1 - dist / maxDist) * 0.18;
-            ctx.strokeStyle = `rgba(255,255,255,${alpha})`;
+            ctx.strokeStyle = `rgba(${rgb},${alpha})`;
             ctx.lineWidth = 0.6;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
@@ -67,11 +69,12 @@ export function NeuralBackground() {
       }
 
       for (const n of nodes) {
-        ctx.fillStyle = "rgba(255,255,255,0.55)";
+        ctx.fillStyle = `rgba(${rgb},0.55)`;
         ctx.beginPath();
         ctx.arc(n.x, n.y, 1.4, 0, Math.PI * 2);
         ctx.fill();
       }
+
 
       raf = requestAnimationFrame(render);
     };

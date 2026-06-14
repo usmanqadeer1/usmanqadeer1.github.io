@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
+import { Moon, Sun } from "lucide-react";
+import { useTheme } from "@/hooks/use-theme";
 
 const links = [
   { href: "#about", label: "About" },
@@ -12,13 +14,32 @@ const links = [
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
+    setMounted(true);
     const onScroll = () => setScrolled(window.scrollY > 16);
     onScroll();
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  const ThemeToggle = (
+    <button
+      type="button"
+      aria-label="Toggle color theme"
+      onClick={toggleTheme}
+      className="flex h-9 w-9 items-center justify-center rounded-sm border border-border text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+    >
+      {mounted && theme === "dark" ? (
+        <Sun className="h-4 w-4" />
+      ) : (
+        <Moon className="h-4 w-4" />
+      )}
+    </button>
+  );
+
 
   return (
     <motion.header
@@ -57,17 +78,22 @@ export function Nav() {
           >
             Let's Connect
           </a>
+          {ThemeToggle}
         </div>
 
-        <button
-          aria-label="Toggle menu"
-          onClick={() => setOpen((v) => !v)}
-          className="flex h-9 w-9 flex-col items-center justify-center gap-1.5 md:hidden"
-        >
-          <span className="h-px w-5 bg-foreground" />
-          <span className="h-px w-5 bg-foreground" />
-        </button>
+        <div className="flex items-center gap-2 md:hidden">
+          {ThemeToggle}
+          <button
+            aria-label="Toggle menu"
+            onClick={() => setOpen((v) => !v)}
+            className="flex h-9 w-9 flex-col items-center justify-center gap-1.5"
+          >
+            <span className="h-px w-5 bg-foreground" />
+            <span className="h-px w-5 bg-foreground" />
+          </button>
+        </div>
       </nav>
+
 
       {open && (
         <div className="border-t border-border bg-background/95 px-6 py-4 backdrop-blur-md md:hidden">
