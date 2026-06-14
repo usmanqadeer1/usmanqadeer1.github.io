@@ -2,10 +2,10 @@ import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 
 const links = [
+  { href: "#about", label: "About" },
   { href: "#work", label: "Work" },
   { href: "#expertise", label: "Expertise" },
   { href: "#research", label: "Research" },
-  { href: "#about", label: "About" },
   { href: "#contact", label: "Contact" },
 ];
 
