@@ -17,15 +17,16 @@ export function Contact() {
       </Reveal>
       <Reveal delay={0.05}>
         <h2 className="mt-6 max-w-3xl font-display text-4xl font-medium leading-[1.05] tracking-tight text-balance sm:text-5xl md:text-6xl">
-          Let's Build Something Intelligent.
+          Let's Connect.
         </h2>
       </Reveal>
       <Reveal delay={0.1}>
         <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground">
-          Whether it's an agentic system, a voice AI product, or a production
-          RAG platform — I'd love to hear what you're building.
+          Always happy to talk about AI engineering, research, or interesting
+          problems. Reach out through any of the channels below.
         </p>
       </Reveal>
+
 
       <div className="mt-12 grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2">
         {channels.map((c, i) => (
