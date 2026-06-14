@@ -38,17 +38,17 @@ function Index() {
     <main className="relative">
       <Nav />
       <Hero />
+      <About />
       <Projects />
       <Expertise />
       <TechStack />
       <Approach />
       <Stats />
       <Research />
-      <About />
-      <Testimonials />
       <Blog />
       <Contact />
       <Footer />
     </main>
+
   );
 }
