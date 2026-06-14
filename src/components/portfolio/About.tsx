@@ -4,14 +4,14 @@ import { lifecycle, profile } from "@/lib/portfolio-data";
 export function About() {
   return (
     <Section id="about">
-      <div className="grid gap-12 md:grid-cols-[1fr_1.4fr] md:gap-16">
+      <div className="grid gap-12 md:grid-cols-[280px_1fr] md:gap-16">
         <Reveal>
           <div className="md:sticky md:top-28">
-            <div className="relative overflow-hidden rounded-lg border border-border">
+            <div className="relative w-full max-w-[240px] overflow-hidden rounded-lg border border-border">
               <img
                 src={profile.photo}
                 alt="Portrait of Muhammad Usman Qadeer, Senior AI Engineer"
-                className="aspect-[4/5] w-full object-cover grayscale transition-all duration-700 hover:grayscale-0"
+                className="aspect-[4/5] w-full object-cover"
                 loading="lazy"
               />
               <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-foreground/10" />
@@ -21,6 +21,7 @@ export function About() {
             </p>
           </div>
         </Reveal>
+
 
         <div>
           <Reveal>
