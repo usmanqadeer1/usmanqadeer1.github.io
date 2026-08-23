@@ -257,7 +257,6 @@ export const otherPublications = [
   },
 ];
 
-export const secondPublication = otherPublications[0];
 
 export const researchInterests = [
   "Large Language Models",
