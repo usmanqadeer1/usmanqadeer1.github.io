@@ -5,7 +5,7 @@ import {
   profile,
   publicationMetrics,
   researchInterests,
-  secondPublication,
+  otherPublications,
 } from "@/lib/portfolio-data";
 
 export function Research() {
@@ -99,12 +99,18 @@ export function Research() {
               <p className="font-mono text-xs uppercase tracking-[0.15em] text-muted-foreground">
                 Also Published
               </p>
-              <h4 className="mt-3 font-display text-base font-medium leading-snug">
-                {secondPublication.title}
-              </h4>
-              <p className="mt-2 font-mono text-xs text-muted-foreground">
-                {secondPublication.venue} · {secondPublication.year}
-              </p>
+              <ul className="mt-4 space-y-5">
+                {otherPublications.map((pub) => (
+                  <li key={pub.title}>
+                    <h4 className="font-display text-base font-medium leading-snug">
+                      {pub.title}
+                    </h4>
+                    <p className="mt-1 font-mono text-xs text-muted-foreground">
+                      {pub.venue} · {pub.year}
+                    </p>
+                  </li>
+                ))}
+              </ul>
             </div>
           </Reveal>
 
